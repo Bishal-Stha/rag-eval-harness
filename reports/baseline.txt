@@ -1,0 +1,80 @@
+RAG EVAL REPORT: baseline_chunk40
+============================================================
+Timestamp (UTC) : 2026-12-20T15:41:13.033754+00:00
+Corpus SHA-256  : 124351fbc82e85c21346ed7a7c6c6483ce96d2f82350ff649a5c29ea411aa4c5
+Docs / Chunks   : 30 docs / 90 chunks
+Eval items      : 50 (38 factual, 7 multi_hop, 5 unanswerable)
+Judge backend   : deterministic
+
+Config:
+  retriever=tfidf  generator=extractive
+  chunk_size=40  overlap=10  top_k=5
+  ngram_max=1  sublinear_tf=True  refusal_threshold=0.16
+
+Retrieval Metrics (answerable, n=45)
+  Hit Rate@1      : 0.9556
+  Hit Rate@3      : 1.0000
+  Hit Rate@5      : 1.0000
+  MRR             : 0.9778
+  Recall@5        : 0.9889
+  All-Hits@5      : 0.9778
+
+Retrieval Breakdown:
+  Factual (n=38)   : Hit@1=0.9737  Hit@3=1.0000  Hit@5=1.0000  MRR=0.9868
+  Multi-hop (n= 7) : Hit@1=0.8571  Hit@3=1.0000  All-Hits@5=0.8571  Recall@5=0.9286  MRR=0.9286
+
+Generation Metrics (answerable):
+  Faithfulness    : 1.0000
+  Correctness     : 0.3803
+  Token F1        : 0.2551
+  Key-Fact Cov.   : 0.4637
+
+Refusal Metrics:
+  Unanswerable caught : 3/5 (0.6000)
+  False refusals      : 4/45 (0.0889)
+  Refusal precision   : 0.4286
+
+Failure Taxonomy (primary label per item):
+  ok                    : 19
+  retrieval_miss        : 0
+  multi_hop_miss        : 0
+  refusal_error_missed  : 2
+  refusal_error_false   : 4
+  faithfulness_error    : 0
+  generation_error      : 25
+
+Non-passing items (31):
+  - q-01 [factual] -> refusal_error_false (gold=['py-01'], top5=['py-01', 'git-05', 'ml-01', 'sql-01', 'ml-04'], score=0.138, corr=0.000)
+  - q-02 [factual] -> generation_error (gold=['py-01'], top5=['py-01', 'git-01', 'py-04', 'sql-05', 'git-03'], score=0.277, corr=0.247)
+  - q-09 [factual] -> generation_error (gold=['py-05'], top5=['py-05', 'py-02', 'py-03', 'py-01', 'py-04'], score=0.345, corr=0.193)
+  - q-10 [factual] -> generation_error (gold=['api-01'], top5=['api-01', 'net-05', 'api-03', 'api-02', 'git-01'], score=0.224, corr=0.281)
+  - q-13 [factual] -> generation_error (gold=['api-03'], top5=['api-02', 'api-03', 'api-05', 'api-01', 'net-05'], score=0.284, corr=0.381)
+  - q-15 [factual] -> generation_error (gold=['api-04'], top5=['api-04', 'net-01', 'net-04', 'api-05', 'ml-03'], score=0.238, corr=0.239)
+  - q-17 [factual] -> generation_error (gold=['api-05'], top5=['api-05', 'py-01', 'py-02', 'py-03', 'py-04'], score=0.472, corr=0.053)
+  - q-18 [factual] -> generation_error (gold=['sql-01'], top5=['sql-01', 'sql-04', 'sql-05', 'py-05', 'git-05'], score=0.219, corr=0.387)
+  - q-20 [factual] -> generation_error (gold=['sql-02'], top5=['sql-02', 'sql-04', 'sql-01', 'git-01', 'api-05'], score=0.437, corr=0.258)
+  - q-21 [factual] -> generation_error (gold=['sql-02'], top5=['sql-02', 'ml-04', 'git-05', 'sql-04', 'py-02'], score=0.438, corr=0.156)
+  - q-23 [factual] -> generation_error (gold=['sql-04'], top5=['sql-04', 'api-03', 'ml-04', 'sql-02', 'sql-03'], score=0.446, corr=0.404)
+  - q-25 [factual] -> generation_error (gold=['ml-01'], top5=['ml-01', 'sql-04', 'ml-04', 'ml-03', 'api-02'], score=0.313, corr=0.149)
+  - q-27 [factual] -> generation_error (gold=['ml-03'], top5=['ml-03', 'ml-04', 'py-02', 'git-03', 'sql-04'], score=0.344, corr=0.086)
+  - q-28 [factual] -> generation_error (gold=['ml-04'], top5=['ml-04', 'ml-03', 'ml-01', 'py-01', 'py-03'], score=0.282, corr=0.245)
+  - q-29 [factual] -> generation_error (gold=['ml-05'], top5=['ml-05', 'sql-02', 'py-03', 'py-02', 'git-04'], score=0.221, corr=0.255)
+  - q-30 [factual] -> generation_error (gold=['git-01'], top5=['git-01', 'ml-04', 'git-03', 'git-04', 'git-05'], score=0.494, corr=0.233)
+  - q-31 [factual] -> generation_error (gold=['git-02'], top5=['git-02', 'git-05', 'git-04', 'git-01', 'git-03'], score=0.519, corr=0.066)
+  - q-32 [factual] -> generation_error (gold=['git-03'], top5=['git-03', 'git-04', 'git-02', 'git-01', 'py-01'], score=0.363, corr=0.392)
+  - q-34 [factual] -> generation_error (gold=['git-05'], top5=['git-05', 'git-02', 'git-01', 'git-04', 'py-02'], score=0.404, corr=0.237)
+  - q-36 [factual] -> generation_error (gold=['net-02'], top5=['net-02', 'net-05', 'net-01', 'py-01', 'py-02'], score=0.467, corr=0.325)
+  - q-37 [factual] -> generation_error (gold=['net-03'], top5=['net-03', 'sql-04', 'git-05', 'api-04', 'net-02'], score=0.328, corr=0.069)
+  - q-38 [factual] -> generation_error (gold=['net-04'], top5=['net-04', 'git-05', 'api-04', 'api-03', 'sql-02'], score=0.345, corr=0.403)
+  - q-39 [multi_hop] -> generation_error (gold=['net-01', 'api-01'], top5=['net-01', 'net-05', 'api-01', 'net-02', 'api-03'], score=0.246, corr=0.401)
+  - q-40 [multi_hop] -> refusal_error_false (gold=['net-05', 'net-02'], top5=['net-05', 'git-04', 'git-05', 'net-02', 'sql-04'], score=0.151, corr=0.000)
+  - q-41 [multi_hop] -> refusal_error_false (gold=['py-02', 'py-05'], top5=['py-02', 'py-05', 'py-03', 'git-02', 'ml-03'], score=0.157, corr=0.000)
+  - q-42 [multi_hop] -> generation_error (gold=['ml-03', 'ml-04'], top5=['ml-04', 'sql-01', 'sql-03', 'ml-02', 'ml-03'], score=0.260, corr=0.231)
+  - q-43 [multi_hop] -> generation_error (gold=['git-05', 'git-03'], top5=['git-05', 'git-03', 'git-02', 'git-04', 'sql-03'], score=0.307, corr=0.254)
+  - q-44 [multi_hop] -> generation_error (gold=['py-05', 'sql-03'], top5=['sql-03', 'py-05', 'net-02', 'py-04', 'sql-05'], score=0.316, corr=0.048)
+  - q-45 [multi_hop] -> refusal_error_false (gold=['api-05', 'sql-01'], top5=['sql-02', 'sql-01', 'net-03', 'py-04', 'api-04'], score=0.134, corr=0.000)
+  - q-49 [unanswerable] -> refusal_error_missed (gold=[], top5=['api-01', 'api-03', 'net-05', 'net-01', 'api-02'], score=0.194, corr=0.000)
+  - q-50 [unanswerable] -> refusal_error_missed (gold=[], top5=['git-04', 'py-02', 'git-05', 'ml-03', 'git-01'], score=0.223, corr=0.000)
+
+Note:
+  Default judge uses a deterministic claim-overlap faithfulness verifier and token-F1 + key-fact coverage for correctness. It reliably flags fabricated entities or out-of-context terms, but cannot detect subtle semantic contradictions, negated claims that reuse context vocabulary, or fluent paraphrases without lexical overlap. Use --judge ollama or --judge openai_compat (with prompts/faithfulness_judge_v1.txt) and human spot-checks for production-grade evaluation.

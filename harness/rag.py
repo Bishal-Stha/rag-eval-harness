@@ -234,23 +234,18 @@ def generate_extractive_answer(
 
     candidates.sort(key=lambda item: item[0], reverse=True)
     selected: list[str] = []
-    used_docs: set[str] = set()
 
-    # First pass: prefer one strong sentence from distinct top docs (aids multi-hop).
-    for _, doc_id, sent in candidates:
-        if doc_id not in used_docs:
-            selected.append(sent)
-            used_docs.add(doc_id)
-            if len(selected) >= max_sentences:
-                break
-
-    # Second pass: fill remaining slots by raw score if needed.
-    if len(selected) < max_sentences:
-        for _, _, sent in candidates:
-            if sent not in selected:
-                selected.append(sent)
-                if len(selected) >= max_sentences:
-                    break
+    # Take the top-scoring sentences overall, letting strong multi-hop sentences
+    # from a second doc enter naturally without forcing distractor docs into
+    # single-document factual answers.
+    top_score = candidates[0][0]
+    min_secondary_score = 0.35 * top_score
+    for score, _, sent in candidates:
+        if selected and score < min_secondary_score:
+            continue
+        selected.append(sent)
+        if len(selected) >= max_sentences:
+            break
 
     return " ".join(selected)
 

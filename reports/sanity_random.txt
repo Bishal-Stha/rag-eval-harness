@@ -1,0 +1,97 @@
+RAG EVAL REPORT: sanity_random
+============================================================
+Timestamp (UTC) : 2026-12-20T15:41:14.966583+00:00
+Corpus SHA-256  : 124351fbc82e85c21346ed7a7c6c6483ce96d2f82350ff649a5c29ea411aa4c5
+Docs / Chunks   : 30 docs / 30 chunks
+Eval items      : 50 (38 factual, 7 multi_hop, 5 unanswerable)
+Judge backend   : deterministic
+
+Config:
+  retriever=random  generator=extractive
+  chunk_size=90  overlap=10  top_k=5
+  ngram_max=1  sublinear_tf=True  refusal_threshold=0.16
+
+Retrieval Metrics (answerable, n=45)
+  Hit Rate@1      : 0.0222
+  Hit Rate@3      : 0.0667
+  Hit Rate@5      : 0.1111
+  MRR             : 0.0519
+  Recall@5        : 0.1111
+  All-Hits@5      : 0.1111
+
+Retrieval Breakdown:
+  Factual (n=38)   : Hit@1=0.0263  Hit@3=0.0789  Hit@5=0.1316  MRR=0.0614
+  Multi-hop (n= 7) : Hit@1=0.0000  Hit@3=0.0000  All-Hits@5=0.0000  Recall@5=0.0000  MRR=0.0000
+
+Generation Metrics (answerable):
+  Faithfulness    : 1.0000
+  Correctness     : 0.0420
+  Token F1        : 0.0357
+  Key-Fact Cov.   : 0.0463
+
+Refusal Metrics:
+  Unanswerable caught : 0/5 (0.0000)
+  False refusals      : 0/45 (0.0000)
+  Refusal precision   : 0.0000
+
+Failure Taxonomy (primary label per item):
+  ok                    : 2
+  retrieval_miss        : 33
+  multi_hop_miss        : 7
+  refusal_error_missed  : 5
+  refusal_error_false   : 0
+  faithfulness_error    : 0
+  generation_error      : 3
+
+Non-passing items (48):
+  - q-01 [factual] -> retrieval_miss (gold=['py-01'], top5=['net-05', 'ml-02', 'api-03', 'net-01', 'git-05'], score=0.414, corr=0.000)
+  - q-02 [factual] -> retrieval_miss (gold=['py-01'], top5=['net-03', 'sql-01', 'ml-04', 'net-02', 'api-03'], score=0.416, corr=0.000)
+  - q-03 [factual] -> retrieval_miss (gold=['py-02'], top5=['ml-04', 'net-01', 'ml-01', 'ml-05', 'sql-03'], score=0.427, corr=0.014)
+  - q-04 [factual] -> retrieval_miss (gold=['py-02'], top5=['sql-02', 'sql-05', 'git-03', 'git-05', 'ml-01'], score=0.481, corr=0.000)
+  - q-05 [factual] -> retrieval_miss (gold=['py-03'], top5=['ml-01', 'api-02', 'ml-05', 'ml-03', 'git-02'], score=0.247, corr=0.000)
+  - q-06 [factual] -> retrieval_miss (gold=['py-03'], top5=['api-02', 'ml-03', 'api-03', 'ml-02', 'ml-04'], score=0.448, corr=0.000)
+  - q-07 [factual] -> generation_error (gold=['py-04'], top5=['git-01', 'net-01', 'net-03', 'py-04', 'api-04'], score=0.468, corr=0.014)
+  - q-08 [factual] -> retrieval_miss (gold=['py-04'], top5=['py-01', 'git-04', 'ml-01', 'sql-02', 'net-03'], score=0.437, corr=0.000)
+  - q-09 [factual] -> retrieval_miss (gold=['py-05'], top5=['sql-04', 'sql-03', 'ml-05', 'api-01', 'net-03'], score=0.478, corr=0.000)
+  - q-10 [factual] -> retrieval_miss (gold=['api-01'], top5=['ml-02', 'git-04', 'py-01', 'net-01', 'sql-03'], score=0.434, corr=0.000)
+  - q-11 [factual] -> generation_error (gold=['api-02'], top5=['ml-05', 'sql-03', 'net-02', 'api-02', 'sql-01'], score=0.438, corr=0.000)
+  - q-12 [factual] -> retrieval_miss (gold=['api-02'], top5=['git-05', 'git-01', 'sql-05', 'ml-03', 'api-05'], score=0.429, corr=0.000)
+  - q-13 [factual] -> retrieval_miss (gold=['api-03'], top5=['net-01', 'ml-02', 'api-04', 'api-02', 'sql-03'], score=0.402, corr=0.029)
+  - q-14 [factual] -> retrieval_miss (gold=['api-03'], top5=['git-04', 'net-05', 'ml-05', 'sql-04', 'sql-01'], score=0.382, corr=0.000)
+  - q-15 [factual] -> retrieval_miss (gold=['api-04'], top5=['py-05', 'net-01', 'ml-04', 'net-05', 'ml-02'], score=0.468, corr=0.014)
+  - q-16 [factual] -> retrieval_miss (gold=['api-04'], top5=['sql-03', 'ml-01', 'sql-02', 'ml-03', 'net-05'], score=0.459, corr=0.000)
+  - q-17 [factual] -> retrieval_miss (gold=['api-05'], top5=['api-02', 'ml-05', 'py-04', 'ml-03', 'sql-05'], score=0.328, corr=0.000)
+  - q-18 [factual] -> retrieval_miss (gold=['sql-01'], top5=['api-03', 'api-01', 'net-04', 'py-03', 'api-05'], score=0.490, corr=0.000)
+  - q-19 [factual] -> retrieval_miss (gold=['sql-01'], top5=['ml-03', 'sql-02', 'api-03', 'net-03', 'net-01'], score=0.470, corr=0.048)
+  - q-20 [factual] -> retrieval_miss (gold=['sql-02'], top5=['git-04', 'api-01', 'sql-04', 'net-03', 'py-03'], score=0.351, corr=0.014)
+  - q-21 [factual] -> retrieval_miss (gold=['sql-02'], top5=['git-01', 'net-02', 'git-02', 'ml-01', 'py-03'], score=0.421, corr=0.016)
+  - q-23 [factual] -> retrieval_miss (gold=['sql-04'], top5=['py-04', 'git-03', 'sql-01', 'api-05', 'py-03'], score=0.422, corr=0.000)
+  - q-24 [factual] -> retrieval_miss (gold=['sql-05'], top5=['ml-04', 'net-04', 'py-01', 'git-05', 'ml-05'], score=0.464, corr=0.000)
+  - q-25 [factual] -> retrieval_miss (gold=['ml-01'], top5=['api-02', 'net-04', 'sql-02', 'sql-04', 'net-05'], score=0.492, corr=0.011)
+  - q-26 [factual] -> retrieval_miss (gold=['ml-02'], top5=['api-01', 'api-02', 'py-05', 'net-01', 'api-05'], score=0.387, corr=0.000)
+  - q-27 [factual] -> retrieval_miss (gold=['ml-03'], top5=['sql-01', 'net-04', 'net-01', 'py-05', 'net-03'], score=0.443, corr=0.000)
+  - q-28 [factual] -> generation_error (gold=['ml-04'], top5=['sql-05', 'ml-04', 'git-05', 'net-03', 'py-05'], score=0.480, corr=0.229)
+  - q-29 [factual] -> retrieval_miss (gold=['ml-05'], top5=['api-05', 'net-02', 'api-04', 'sql-01', 'sql-03'], score=0.497, corr=0.000)
+  - q-30 [factual] -> retrieval_miss (gold=['git-01'], top5=['api-02', 'ml-03', 'git-05', 'sql-02', 'sql-05'], score=0.349, corr=0.012)
+  - q-31 [factual] -> retrieval_miss (gold=['git-02'], top5=['api-02', 'api-04', 'sql-05', 'py-05', 'ml-01'], score=0.465, corr=0.000)
+  - q-32 [factual] -> retrieval_miss (gold=['git-03'], top5=['git-05', 'ml-03', 'sql-05', 'git-01', 'api-02'], score=0.492, corr=0.037)
+  - q-33 [factual] -> retrieval_miss (gold=['git-04'], top5=['py-04', 'net-04', 'git-03', 'net-05', 'py-01'], score=0.496, corr=0.000)
+  - q-34 [factual] -> retrieval_miss (gold=['git-05'], top5=['sql-04', 'sql-03', 'api-03', 'sql-05', 'net-03'], score=0.339, corr=0.011)
+  - q-35 [factual] -> retrieval_miss (gold=['net-01'], top5=['sql-02', 'ml-02', 'ml-01', 'git-04', 'api-02'], score=0.456, corr=0.000)
+  - q-36 [factual] -> retrieval_miss (gold=['net-02'], top5=['net-05', 'py-03', 'py-04', 'git-03', 'py-01'], score=0.444, corr=0.036)
+  - q-37 [factual] -> retrieval_miss (gold=['net-03'], top5=['sql-01', 'py-02', 'py-04', 'sql-05', 'net-04'], score=0.261, corr=0.000)
+  - q-39 [multi_hop] -> multi_hop_miss (gold=['net-01', 'api-01'], top5=['api-02', 'git-02', 'sql-03', 'ml-04', 'ml-05'], score=0.265, corr=0.000)
+  - q-40 [multi_hop] -> multi_hop_miss (gold=['net-05', 'net-02'], top5=['ml-04', 'git-02', 'net-03', 'ml-01', 'git-01'], score=0.304, corr=0.013)
+  - q-41 [multi_hop] -> multi_hop_miss (gold=['py-02', 'py-05'], top5=['sql-05', 'ml-01', 'ml-02', 'api-05', 'git-04'], score=0.316, corr=0.000)
+  - q-42 [multi_hop] -> multi_hop_miss (gold=['ml-03', 'ml-04'], top5=['net-01', 'api-01', 'net-03', 'net-05', 'py-04'], score=0.474, corr=0.000)
+  - q-43 [multi_hop] -> multi_hop_miss (gold=['git-05', 'git-03'], top5=['py-02', 'sql-01', 'py-03', 'net-05', 'sql-03'], score=0.455, corr=0.026)
+  - q-44 [multi_hop] -> multi_hop_miss (gold=['py-05', 'sql-03'], top5=['ml-01', 'py-01', 'api-03', 'net-03', 'api-04'], score=0.462, corr=0.013)
+  - q-45 [multi_hop] -> multi_hop_miss (gold=['api-05', 'sql-01'], top5=['ml-04', 'ml-05', 'sql-03', 'api-04', 'sql-05'], score=0.420, corr=0.013)
+  - q-46 [unanswerable] -> refusal_error_missed (gold=[], top5=['net-01', 'api-01', 'net-03', 'py-03', 'ml-02'], score=0.500, corr=0.000)
+  - q-47 [unanswerable] -> refusal_error_missed (gold=[], top5=['api-03', 'git-04', 'net-04', 'git-02', 'net-05'], score=0.447, corr=0.000)
+  - q-48 [unanswerable] -> refusal_error_missed (gold=[], top5=['git-01', 'ml-01', 'net-01', 'net-03', 'py-04'], score=0.376, corr=0.000)
+  - q-49 [unanswerable] -> refusal_error_missed (gold=[], top5=['sql-01', 'py-04', 'ml-02', 'api-03', 'ml-04'], score=0.414, corr=0.000)
+  - q-50 [unanswerable] -> refusal_error_missed (gold=[], top5=['ml-04', 'net-03', 'sql-02', 'net-05', 'py-02'], score=0.447, corr=0.000)
+
+Note:
+  Default judge uses a deterministic claim-overlap faithfulness verifier and token-F1 + key-fact coverage for correctness. It reliably flags fabricated entities or out-of-context terms, but cannot detect subtle semantic contradictions, negated claims that reuse context vocabulary, or fluent paraphrases without lexical overlap. Use --judge ollama or --judge openai_compat (with prompts/faithfulness_judge_v1.txt) and human spot-checks for production-grade evaluation.
