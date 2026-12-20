@@ -21,3 +21,8 @@ By default it runs fully offline using TF-IDF cosine retrieval and a determinist
 
 - `harness/rag.py` — TF-IDF cosine retriever (plus seeded random sanity baseline and optional SentenceTransformers hook), grounded extractive answer generator (plus optional Ollama / OpenAI-compatible LLM hook), and score-threshold refusal.
 - `harness/judge.py` — Deterministic atomic-claim faithfulness verifier (default, offline) and normalized token F1 + key-fact correctness scorer, plus a pluggable `LLMJudge` backed by `prompts/faithfulness_judge_v1.txt`.
+
+## CLI Runner & Tests
+
+- `harness/run_eval.py` — One-command CLI with `run`, `compare`, and `sanity` modes. Saves structured JSON and plain-text reports plus a primary failure taxonomy.
+- `tests/` — 24 pytest unit and integration tests covering retrieval math, dataset validation, claim faithfulness, refusal handling, random-retriever collapse sanity check, and end-to-end CLI smoke test.
