@@ -16,3 +16,8 @@ By default it runs fully offline using TF-IDF cosine retrieval and a determinist
 
 - `harness/retrieval_metrics.py` — Hand-implemented Hit Rate@1, Hit Rate@3, Hit Rate@5, Recall@5, All-Hits@5 (strict multi-hop coverage), and MRR over deduplicated ranked doc IDs.
 - Unit tests in `tests/test_retrieval_metrics.py` and `tests/test_dataset.py` verify exact math on hand-computed toy rankings and dataset validation edge cases.
+
+## Mini RAG & Pluggable Judge
+
+- `harness/rag.py` — TF-IDF cosine retriever (plus seeded random sanity baseline and optional SentenceTransformers hook), grounded extractive answer generator (plus optional Ollama / OpenAI-compatible LLM hook), and score-threshold refusal.
+- `harness/judge.py` — Deterministic atomic-claim faithfulness verifier (default, offline) and normalized token F1 + key-fact correctness scorer, plus a pluggable `LLMJudge` backed by `prompts/faithfulness_judge_v1.txt`.

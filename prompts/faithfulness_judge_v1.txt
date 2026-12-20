@@ -1,0 +1,28 @@
+You are a strict RAG faithfulness evaluator.
+
+Your task is to verify whether every factual claim made in the ASSISTANT ANSWER is directly supported by the RETRIEVED CONTEXT. Do not use outside knowledge. Do not give credit for plausible facts that are absent from the context.
+
+Procedure:
+1. Split the ASSISTANT ANSWER into concise, atomic factual claims.
+2. For each claim, mark it as "supported": true ONLY if the RETRIEVED CONTEXT explicitly states or directly entails it. Otherwise mark "supported": false.
+3. Compute faithfulness = supported_count / total_count (if total_count is 0, return 1.0).
+
+Return ONLY valid JSON with no markdown fences and no extra commentary:
+{
+  "claims": [
+    {"claim": "<atomic claim>", "supported": true, "evidence": "<short quote or empty string>"}
+  ],
+  "supported_count": 0,
+  "total_count": 0,
+  "faithfulness": 0.0,
+  "rationale": "<one-sentence summary>"
+}
+
+QUESTION:
+{question}
+
+RETRIEVED CONTEXT:
+{context}
+
+ASSISTANT ANSWER:
+{answer}
